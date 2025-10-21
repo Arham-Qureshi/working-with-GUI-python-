@@ -1,0 +1,79 @@
+# Example NFA Specifications for Testing
+
+## Example 1: Strings ending with "ab"
+States: q0, q1, q2
+Alphabet: a, b
+Start State: q0
+Final States: q2
+Transitions:
+q0, a = q0, q1
+q0, b = q0
+q1, b = q2
+
+Description: This NFA accepts all strings over {a, b} that end with "ab".
+
+## Example 2: Strings containing "101"
+States: s0, s1, s2, s3
+Alphabet: 0, 1
+Start State: s0
+Final States: s3
+Transitions:
+s0, 0 = s0
+s0, 1 = s0, s1
+s1, 0 = s2
+s1, 1 = s1
+s2, 0 = s0
+s2, 1 = s1, s3
+s3, 0 = s3
+s3, 1 = s3
+
+Description: This NFA accepts all binary strings containing the substring "101".
+
+## Example 3: Even number of 'a's or odd number of 'b's
+States: q0, q1, q2, q3
+Alphabet: a, b
+Start State: q0
+Final States: q0, q2
+Transitions:
+q0, a = q1
+q0, b = q2
+q1, a = q0
+q1, b = q3
+q2, a = q3
+q2, b = q0
+q3, a = q2
+q3, b = q1
+
+Description: This NFA accepts strings with either an even number of 'a's or an odd number of 'b's.
+
+## Example 4: Simple alternation (a|b)*
+States: q0
+Alphabet: a, b
+Start State: q0
+Final States: q0
+Transitions:
+q0, a = q0
+q0, b = q0
+
+Description: This NFA accepts any string over {a, b} (including the empty string).
+
+## Example 5: Strings with at least one 'a' and at least one 'b'
+States: start, hasA, hasB, both
+Alphabet: a, b
+Start State: start
+Final States: both
+Transitions:
+start, a = hasA
+start, b = hasB
+hasA, a = hasA
+hasA, b = both
+hasB, a = both
+hasB, b = hasB
+both, a = both
+both, b = both
+
+Description: This NFA accepts strings that contain at least one 'a' and at least one 'b'.
+
+## Usage Instructions:
+Copy the states, alphabet, start state, final states, and transitions from any example above 
+into the NFA to DFA Converter application to test the conversion algorithm.
